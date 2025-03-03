@@ -1,16 +1,19 @@
-# Laboratory Report for Lab 5 of BAE305 Spring 2025
-# Lab 5 – 
+# Laboratory Report for Lab 6 of BAE305 Spring 2025
+# Lab 6- Moving with Purpose: Sensing and Mobility for Basic Robot Applications
 * By: Makenna Hull and Leah Moylan
-* Date Submitted: 
+* Date Submitted: March __,2025
 
 # Summary
 Lab goal; summary of work performed; summary of outcome
-The goal of this lab is to learn ... and ... . We measured ..., ..., using ..., ..., and .... Finally, we created a repository in github to store the lab reports. This report is stored in this repository as a wiki.
-
+The goal of this lab was to become familiar with the ultrasonic sensor. Using an H-bridge system, we were able to operate motors. Also also became familiar with a motor driver.
 
 # Materials
 List materials used in the lab (not the testing equipment, but that used to build the lab project)
-4 Resistors, 4 Capacitors
+- Computer running Arduino IDE
+-RedBoard
+- Ultrasonic Sensor
+- Two motors
+- Motor Driver
 
 # Assembly Procedures
 Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
