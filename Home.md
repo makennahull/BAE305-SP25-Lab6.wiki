@@ -1,7 +1,7 @@
 # Laboratory Report for Lab 6 of BAE305 Spring 2025
 # Lab 6- Moving with Purpose: Sensing and Mobility for Basic Robot Applications
 * By: Makenna Hull and Leah Moylan
-* Date Submitted: March 4, 2025
+* Date Submitted: March , 2025
 
 # Summary
 Lab goal; summary of work performed; summary of outcome
