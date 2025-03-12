@@ -64,13 +64,13 @@ void recvWithEndMarker() {
 
 # Discussion
 
-For the sensing system, we were concerned with finding the resolution and precision of the algorithm. Resolution is the minimum distance you can measure with enough precision and accuracy. Since we used a provided ruler to test our algorithm, the resolution is to the hundredths of a centimeter. To determine the precision of our system, we set the obstacle and the reading was 21.16. After moving the obstacle forward 1mm, the ending reading was 20.85. 
+For the sensing system, we were concerned with finding the resolution and precision of the algorithm. Resolution is the minimum distance you can measure with enough precision and accuracy. Since we used a provided ruler to test our algorithm, the resolution is to the hundredths of a centimeter. To determine the precision of our system, we set the obstacle, and the reading was 21.16 (cm). After moving the obstacle forward 1mm, the ending reading was 20.85. You would expect the ending value to be 21.06, but our difference increased by an extra 0.21. This 0.21 value shows that our system does not have high precision. If it did, a difference of 1mm would have been measured. I would categorize the precision of the sensing system as moderate. Our system noticed the change in distance, just not as consistently as possible.  
 
 Did you make any design decisions that had an impact on the results? How did they impact the results? What do the results mean?
 Think about the lab exercises and make any interesting observation or analysis in this section too. Show that you learned something in this lab.
 
 
 # Conclusion
-Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
-In summary, 
+
+In summary, we set up an H-bridge system to run electric motors using a code in C++ and the Arduino IDE system. We also utilized an ultrasonic sensor to set up a "distance to an object" algorithm. Both the sensor and motor systems worked separately, but we were unable to get them integrated and working together correctly. We also had our circuit set up incorrectly, which resulted in frying an ultrasonic sensor. To set the circuit up, we based it on the figure from the lab manual. What needs switched on your circuit when added the motor bridge could be more clear for future groups, so they do not run into this issue as well. 
 
