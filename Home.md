@@ -9,58 +9,265 @@ The goal of this lab was to become familiar with the ultrasonic sensor. Using an
 # Materials
 
 - Computer running Arduino IDE
--RedBoard
+- RedBoard
 - Ultrasonic Sensor
 - Two motors
 - Motor Driver
 
 # Assembly Procedures
-Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
-You must include Schematics, Engineering Drawings, and Programming if appropriate in this section.
-1. What *YOU* did. How *YOU* did it.
-2. We solder the resistors to a solder bread board.
-- We set the temperature of the soldering iron to 700 &deg;C.
-- We tinned the soldering iron.
-- We made contact of the soldering iron, the component to be soldered, and some solder. Below is a picture.
-![A test image](https://github.com/cjarro-uky/BAE305-SP24-Lab1/blob/main/20240110_100436.jpg)
-Or perhaps a nicer smaller, centered image like this (using html):
+### Part 1 - Learn to listen
+1. We built a circuit to connect the Ultrasonic Sensor to the RedBoard according to Figure 1.
+
 <p align="center">
-  <img src=https://github.com/cjarro-uky/BAE305-SP24-Lab1/blob/main/20240110_100436.jpg width=50%>
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/.jpg">
 </p>
+<p align="center">
+  <em>Figure 1. RedBoard & Breadboard Schematic for Part 1 (taken from lab manual)</em>
+</p>
+
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/.jpg">
+</p>
+<p align="center">
+  <em>Figure 2. Part 1 Built Circuit</em>
+</p>
+
+2. We used the HC_SR04.ino code from the Arduino project hub website. See test procedures Part 1.
+
+3. We tested the algorithm. See test procedures Part 1.
+
+### Part 2 - Move it
+1. We changed our circuit to include two motors according to Figure 3.
+
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/.jpg">
+</p>
+<p align="center">
+  <em>Figure 3. RedBoard & Breadboard Schematic for Part 2 (taken from lab manual)/em>
+</p>
+
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/.jpg">
+</p>
+<p align="center">
+  <em>Figure 4. Part 2 Built Circuit</em>
+</p>
+
+2. We opened and modified the code from the Sparkfun website link provided in the lab manual so that both motors were controlled and so the motors would move at a slow, medium, and fast speed depending on serial port input. See test procedures Part 2. 
+
+3. We tested the movement of the motors by making them turn right, left, and backward at slow, medium, and fast speeds.
+
+4. We changed the code so that the motors stop when the Ultrasonic Sensor measures the distance to the obstacle to be less than 10cm.
 
 # Test Equipment
 1. Ruler
+2. Sparkfun Inventor kit case
 
 # Test Procedures
-This section deals with the method for obtaining your results. Make sure to be clear and concise such that a student next year can replicate the laboratory. How did you test the system to get your results.
-* To measure the equivalent resistance we placed the DMM in terminal X of R1 and terminal X on R3.
-* To measure the capacitance of the capacitor we used the DMM in mode X.
-If your lab requires code then this sections should be the one that describes the code. Like this:
+### Part 1
 ```c++
-void recvWithEndMarker() {
-    static byte ndx = 0;
-    char endMarker = '\n';
-    char rc;
+const int trigPin = 11;  
+const int echoPin = 12; 
 
-    while (mySerial.available() > 0 && newData == false) {
-        rc = mySerial.read();
-        if (rc != endMarker) {
-            receivedChars[ndx] = rc;
-            ndx++;
-            if (ndx >= numChars) {
-                ndx = numChars - 1;
-            }
-        }
-        else {
-            receivedChars[ndx] = '\0'; // terminate the string
-            ndx = 0;
-            newData = true;
-        }
+// duration defines length of sound wave, distance defines how far away the object is
+float duration, distance; 
+
+void setup() {
+  // put your setup code here, to run once:
+  // define pins that trig and echo are connected to
+   
+
+  // set trig to output, set echo to input, start serial communications
+  pinMode(trigPin, OUTPUT);  
+  pinMode(echoPin, INPUT);  
+  Serial.begin(9600); 
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  // make sure pin is in low first
+  digitalWrite(trigPin, LOW);  
+  delayMicroseconds(2);  
+
+  // send out 8 cycle sonic burst from transmitter
+  digitalWrite(trigPin, HIGH);  
+  delayMicroseconds(10);  
+  digitalWrite(trigPin, LOW);  
+
+  duration = pulseIn(echoPin, HIGH); 
+
+  distance = (duration*.0343)/2;   
+
+  Serial.print("Distance: ");  
+  Serial.println(distance);  
+  delay(100);  
+}
+```
+1. We placed our circuit in front of the Inventor kit case with the Ultrasonic Sensor facing it. 
+2. We opened the serial monitor in Arduino IDE to view the distance output from the Ultrasonic Sensor.
+3. We moved the circuit closer and farther from the case to make sure the Sensor was tracking changes in distance.
+4. We placed a ruler flat on the table with 0cm at the start of the Ultrasonic Sensor. We moved the case by 1 mm and recorded how precise the Sensor recorded the change in distance as.
+
+### Part 2
+```C++
+// Motor A (Right Motor) Pins
+const int AIN1 = 13;
+const int AIN2 = 12;
+const int PWMA = 11;
+
+// Motor B (Left Motor) Pins
+const int PWMB = 10;
+const int BIN2 = 9;
+const int BIN1 = 8;
+
+const int driveTime = 30;  // Time (ms) per inch
+const int turnTime = 30;    // Time (ms) per degree
+
+const int trigPin = 7;  
+const int echoPin = 6; 
+float duration, distance; 
+
+String botDirection;  // Stores direction command
+String speedLevel;    // Stores speed level (slow, medium, fast)
+int speedValue;       // Stores corresponding speed value
+
+/********************************************************************************/
+void setup() {
+  pinMode(AIN1, OUTPUT);
+  pinMode(AIN2, OUTPUT);
+  pinMode(PWMA, OUTPUT);
+
+  pinMode(BIN1, OUTPUT);
+  pinMode(BIN2, OUTPUT);
+  pinMode(PWMB, OUTPUT);
+
+  pinMode(trigPin, OUTPUT);  
+  pinMode(echoPin, INPUT);  
+
+  Serial.begin(9600);
+  Serial.println("Enter a direction and speed.");
+  Serial.println("f = forward, b = backward, r = turn right, l = turn left");
+  Serial.println("Speed options: slow, medium, fast");
+  Serial.println("Example: f slow");
+}
+
+/********************************************************************************/
+void loop() {
+
+  if (true) {  // If switch is ON
+    if (Serial.available() > 0) {
+      botDirection = Serial.readStringUntil(' ');  // Read direction command
+      speedLevel = Serial.readStringUntil('\n');  // Read speed level
+
+      // Convert speed level to corresponding speed value
+      if (speedLevel == "slow") {
+        speedValue = 50;
+        Serial.println("Speed is slow");
+      } else if (speedLevel == "medium") {
+        speedValue = 150;
+      } else if (speedLevel == "fast") {
+        speedValue = 250;
+      } else {
+        Serial.println("Invalid speed. Use 'slow', 'medium', or 'fast'.");
+        return;  // Exit the loop and wait for a valid input
+      }
+
+      Serial.print("Direction: ");
+      Serial.print(botDirection);
+      delay(2000);
+      Serial.print(" | Speed: ");
+      Serial.println(speedLevel);
+
+      if (botDirection == "f") {  // Forward
+        rightMotor(speedValue);
+        leftMotor(speedValue);
+       // delay(driveTime * 10);
+       
+      } 
+      else if (botDirection == "b") {  // Backward
+        rightMotor(speedValue);
+        leftMotor(speedValue);
+        //delay(driveTime * 10);
+        
+      } 
+      else if (botDirection == "r") {  // Turn Right
+        rightMotor(-speedValue);
+        leftMotor(speedValue);
+        //delay(turnTime * 90);
+        
+      } 
+      else if (botDirection == "l") {  // Turn Left
+        rightMotor(-speedValue);
+        leftMotor(speedValue);
+        //delay(turnTime * 90);
+       
+      }
     }
+  }
+  
+  sensor();
+}
+
+void sensor() {
+   // make sure pin is in low first
+  digitalWrite(trigPin, LOW);  
+  delayMicroseconds(10);  
+  // send out 8 cycle sonic burst from transmitter
+  digitalWrite(trigPin, HIGH);  
+  delayMicroseconds(10);  
+  digitalWrite(trigPin, LOW);  
+
+  duration = pulseIn(echoPin, HIGH); 
+
+  distance = (duration*.0343)/2;   
+
+  Serial.print("Distance: ");  
+  Serial.println(distance);  
+
+  if (distance < 10)
+  {
+     rightMotor(0);
+     leftMotor(0);
+  }  
+  delay(2);
+
+}
+/********************************************************************************/
+void rightMotor(int speed) {
+  if (speed > 0) {  // Forward
+    digitalWrite(AIN1, HIGH);
+    digitalWrite(AIN2, LOW);
+  } else if (speed < 0) {  // Backward
+    digitalWrite(AIN1, LOW);
+    digitalWrite(AIN2, HIGH);
+    speed = -speed;  // Convert to positive for PWM
+  } else {  // Stop
+    digitalWrite(AIN1, LOW);
+    digitalWrite(AIN2, LOW);
+  }
+  analogWrite(PWMA, speed);
+}
+
+/********************************************************************************/
+void leftMotor(int speed) {
+  if (speed > 0) {  // Forward
+    digitalWrite(BIN1, HIGH);
+    digitalWrite(BIN2, LOW);
+  } else if (speed < 0) {  // Backward
+    digitalWrite(BIN1, LOW);
+    digitalWrite(BIN2, HIGH);
+    speed = -speed;  // Convert to positive for PWM
+  } else {  // Stop
+    digitalWrite(BIN1, LOW);
+    digitalWrite(BIN2, LOW);
+  }
+  analogWrite(PWMB, speed);
 }
 ```
 
 # Test Results
+
 
 # Discussion
 
