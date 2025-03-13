@@ -19,7 +19,7 @@ The goal of this lab was to become familiar with the ultrasonic sensor. Using an
 1. We built a circuit to connect the Ultrasonic Sensor to the RedBoard according to Figure 1.
 
 <p align="center">
-<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/.jpg">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/Screenshot 2025-03-12 212229.png">
 </p>
 <p align="center">
   <em>Figure 1. RedBoard & Breadboard Schematic for Part 1 (taken from lab manual)</em>
@@ -40,7 +40,7 @@ The goal of this lab was to become familiar with the ultrasonic sensor. Using an
 1. We changed our circuit to include two motors according to Figure 3.
 
 <p align="center">
-<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/.jpg">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/Screenshot 2025-03-12 212250.png">
 </p>
 <p align="center">
   <em>Figure 3. RedBoard & Breadboard Schematic for Part 2 (taken from lab manual)/em>
