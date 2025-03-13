@@ -66,6 +66,7 @@ The goal of this lab was to become familiar with the ultrasonic sensor. Using an
 # Test Procedures
 ### Part 1
 ```c++
+// define pins that trig and echo are connected to
 const int trigPin = 11;  
 const int echoPin = 12; 
 
@@ -73,9 +74,7 @@ const int echoPin = 12;
 float duration, distance; 
 
 void setup() {
-  // put your setup code here, to run once:
-  // define pins that trig and echo are connected to
-   
+  // put your setup code here, to run once:   
 
   // set trig to output, set echo to input, start serial communications
   pinMode(trigPin, OUTPUT);  
@@ -265,9 +264,31 @@ void leftMotor(int speed) {
   analogWrite(PWMB, speed);
 }
 ```
+1. We tested the code by inputting each combination of "f," "l," "b," "r" and "slow," "medium," "fast" into the serial port when prompted.
 
 # Test Results
+### Part 1
+Code Sections:
+- Initial variables: Initialize the pin that trig and echo are connected to. Define the float variables duration and distance which store the length of the sound wave and how far away the object is.
+- Setup: Set trig to output, echo to input, and begin serial communications.
+- Loop: Trig sends out a sonic burst that bounces off the obstacle and is received back into the echo pin. Prints how far away the obstacle is in the serial monitor.
+Changes Made:
+ - None
+Execution:
+- The code worked as intended
 
+### Part 2
+Code Sections:
+- Initialize Variables: Set the left and right motor pins and trig and echo pins. Set the drive time and turn Time. Define float variables duration and distance. Initialize speed value and bot direction.
+- Setup: Set all pins but echo to output, set echo to input. Begin serial communications and prompt the user for a direction and a speed in the serial port.
+- Loop: Receives user input for direction and speed and turns on motors in appropriate directions and speeds using if else statements.
+- Sensor: Trig sends out a sonic burst that bounces off the obstacle and is received back into the echo pin. Prints how far away the obstacle is in the serial monitor. If distance is less than 10cm, stops the left and the right motor.
+- rightMotor: Determines speed for the right motor.
+- leftMotor: Determines speed for the left motor.
+Changes Made:
+ - 
+Execution:
+- Before we introduced the sensor stopping the motors if the obstacle was less than 10cm away, everything worked as intended. We demonstrated this to Dr. Jarro in class. The motors would spin in the correct direction and speed based on user inputs. Once we added the code for the sensor, we could not get the motors to spin again. Dr. Jarro looked at our circuit and code and could not figure out why.
 
 # Discussion
 
