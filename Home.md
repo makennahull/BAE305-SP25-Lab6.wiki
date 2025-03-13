@@ -286,17 +286,13 @@ Code Sections:
 - rightMotor: Determines speed for the right motor.
 - leftMotor: Determines speed for the left motor.
 Changes Made:
- - 
+ - Added Sensor function. Made other changes as necessary to support this change.
 Execution:
 - Before we introduced the sensor stopping the motors if the obstacle was less than 10cm away, everything worked as intended. We demonstrated this to Dr. Jarro in class. The motors would spin in the correct direction and speed based on user inputs. Once we added the code for the sensor, we could not get the motors to spin again. Dr. Jarro looked at our circuit and code and could not figure out why.
 
 # Discussion
 
-For the sensing system, we were concerned with finding the resolution and precision of the algorithm. Resolution is the minimum distance you can measure with enough precision and accuracy. Since we used a provided ruler to test our algorithm, the resolution is to the hundredths of a centimeter. To determine the precision of our system, we set the obstacle, and the reading was 21.16 (cm). After moving the obstacle forward 1mm, the ending reading was 20.85. You would expect the ending value to be 21.06, but our difference increased by an extra 0.21. This 0.21 value shows that our system does not have high precision. If it did, a difference of 1mm would have been measured. I would categorize the precision of the sensing system as moderate. Our system noticed the change in distance, just not as consistently as possible.  
-
-Did you make any design decisions that had an impact on the results? How did they impact the results? What do the results mean?
-Think about the lab exercises and make any interesting observation or analysis in this section too. Show that you learned something in this lab.
-
+For the sensing system, we were concerned with finding the resolution and precision of the algorithm. Resolution is the minimum distance you can measure with enough precision and accuracy. Since we used a provided ruler to test our algorithm, the resolution is to the hundredths of a centimeter. To determine the precision of our system, we set the obstacle, and the reading was 21.16 (cm). After moving the obstacle forward 1mm, the ending reading was 20.85. You would expect the ending value to be 21.06, but our difference increased by an extra 0.21. This 0.21 value shows that our system does not have high precision. If it did, a difference of 1mm would have been measured. I would categorize the precision of the sensing system as moderate. Our system noticed the change in distance, just not as consistently as possible. The minimum speed required for the motors to move forward was around 32 rpm.
 
 # Conclusion
 
