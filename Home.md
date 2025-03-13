@@ -26,7 +26,7 @@ The goal of this lab was to become familiar with the ultrasonic sensor. Using an
 </p>
 
 <p align="center">
-<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/.jpg">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/Circuit one.jpg">
 </p>
 <p align="center">
   <em>Figure 2. Part 1 Built Circuit</em>
@@ -47,7 +47,7 @@ The goal of this lab was to become familiar with the ultrasonic sensor. Using an
 </p>
 
 <p align="center">
-<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/.jpg">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab6/blob/main/circuit two.jpg">
 </p>
 <p align="center">
   <em>Figure 4. Part 2 Built Circuit</em>
