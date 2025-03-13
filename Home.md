@@ -61,7 +61,7 @@ The goal of this lab was to become familiar with the ultrasonic sensor. Using an
 
 # Test Equipment
 1. Ruler
-2. Sparkfun Inventor kit case
+2. Portable Charger or other obstacle to place in front of Ultrasonic Sensor
 
 # Test Procedures
 ### Part 1
@@ -103,10 +103,10 @@ void loop() {
   delay(100);  
 }
 ```
-1. We placed our circuit in front of the Inventor kit case with the Ultrasonic Sensor facing it. 
+1. We placed our circuit in front of a portable charger with the Ultrasonic Sensor facing it. 
 2. We opened the serial monitor in Arduino IDE to view the distance output from the Ultrasonic Sensor.
-3. We moved the circuit closer and farther from the case to make sure the Sensor was tracking changes in distance.
-4. We placed a ruler flat on the table with 0cm at the start of the Ultrasonic Sensor. We moved the case by 1 mm and recorded how precise the Sensor recorded the change in distance as.
+3. We moved the circuit closer and farther from the charger to make sure the Sensor was tracking changes in distance.
+4. We placed a ruler flat on the table with 0cm at the start of the Ultrasonic Sensor. We moved the charger by 1 mm and recorded how precise the Sensor recorded the change in distance as.
 
 ### Part 2
 ```C++
